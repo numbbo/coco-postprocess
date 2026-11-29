@@ -1243,13 +1243,15 @@ class DataSet(object):
         if len(set(self.instancenumbers)) < len(self.instancenumbers):
             # check exception of 2009 data sets with 3 times instances 1:5
             counts = [self.instancenumbers.count(i) for i in set(self.instancenumbers)]
-            if not len(set(counts)) == 1:  # require same number of repetition per instance
+            if len(set(counts)) != 1:  # require same number of repetition per instance
                 is_consistent = False
-                warnings.warn("  double instances in " + str(self.instancenumbers) + " (f" + str(self.funcId) + ", " + str(self.dim) + "D)")
+                warnings.warn(str(self) + ": double instances in " + str(self.instancenumbers)
+                              + " (f" + str(self.funcId) + ", " + str(self.dim) + "D)")
         elif len(self.instancenumbers) < expectedNumberOfInstances and (not hasattr(self, "used_algorithms") and self.algId != "bestCustomAlg"):
             is_consistent = False
             warnings.warn(
-                "  less than "
+                str(self) +
+                ": less than "
                 + str(expectedNumberOfInstances)
                 + " instances in the set "
                 + str(self.instancenumbers)
@@ -1262,7 +1264,8 @@ class DataSet(object):
         elif len(self.instancenumbers) > expectedNumberOfInstances:
             is_consistent = False
             warnings.warn(
-                "  more than "
+                str(self) +
+                ": more than "
                 + str(expectedNumberOfInstances)
                 + " instances in "
                 + str(self.instancenumbers)
@@ -1275,7 +1278,8 @@ class DataSet(object):
         elif instancedict not in genericsettings.instancesOfInterest and (not hasattr(self, "used_algorithms") and self.algId != "bestCustomAlg"):
             is_consistent = False
             warnings.warn(
-                "  instance numbers not among the ones specified by cocopp.genericsettings.instancesOfInterest={0}".format(
+                str(self) +
+                ": instance numbers not among the ones specified by cocopp.genericsettings.instancesOfInterest={0}".format(
                     genericsettings.instancesOfInterest
                 )
             )
