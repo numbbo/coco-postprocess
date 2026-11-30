@@ -510,13 +510,21 @@ def strip_pathname1(name):
 def strip_pathname2(name):
     """as `strip_pathname1` but keep the last two parts of the path"""
     return (
-        os.sep.join(name.replace(".." + os.sep, "").replace("." + os.sep, "").strip().strip(os.sep).split(os.sep)[-2:])
+        os.sep.join(
+          name
+          .replace(".." + os.sep, "")
+          .replace("." + os.sep, "")
+          .strip()
+          .strip(os.sep)
+          .split(os.sep)[-2:])
         .replace("data", "")
         .replace("Data", "")
         .replace("DATA", "")
         .replace(".tar.gz", "")
         .replace(".tgz", "")
         .replace(".tar", "")
+        .replace(".zip", "")
+        .replace(genericsettings.extraction_folder_prefix, "")
         .strip(os.sep)
         .replace(os.sep, "/")
     )
