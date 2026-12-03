@@ -80,9 +80,15 @@ import platformdirs
 from . import toolsdivers as _td  # StrList
 
 try:
-    from urllib.request import urlretrieve as _urlretrieve
+    from urllib.request import urlretrieve as _urlretrieve_
 except ImportError:
-    from urllib import urlretrieve as _urlretrieve
+    from urllib import urlretrieve as _urlretrieve_
+
+def _urlretrieve(url, target):
+    if '.pickle' in url or '.pkl' in url:
+        raise ValueError(f"{url} pickle file is not eligible to be downloaded.")
+    return _urlretrieve_(url, target)
+
 
 del absolute_import, division, print_function, unicode_literals
 __author__ = "Nikolaus Hansen"
@@ -734,6 +740,8 @@ class COCODataArchive(_td.StrList):
         """create full local path and download single dataset"""
         url = "/".join((self.remote_data_path, name))
         full_name = self.full_path(name)
+        if '.pickle' in full_name or '.pkl' in full_name:  # == extension in get_DataSetList
+            raise ValueError(f"Pickle file {name} at {self.remote_data_path} is not eligible to be downloaded.")
         _makedirs(os.path.split(full_name)[0])  # create path if necessary
         self._print("  downloading %s to %s" % (url, full_name))
         try:
@@ -1571,6 +1579,8 @@ class RemoteListOfArchives(_td.StrList):
     def _download(self, name):
         fname = ListOfArchives._file(name)
         destname = os.path.join(cocopp_home_archives, "_remote_" + fname)  # not meant to stay
+        if '.pickle' in fname or '.pkl' in fname:  # == extension in get_DataSetList
+            raise ValueError(f"Pickle file {name} at {self.remote_data_path} is not eligible to be downloaded.")
         _urlretrieve(self.location + fname, destname)
         with open(destname, "rt") as f:
             return ast.literal_eval(f.read())
