@@ -1527,7 +1527,7 @@ class DataSet(object):
             assert self.nbRuns() > 0
             while samplesize < s:  # TODO: this is not suitable if we have 5 successful instances?
                 samplesize += self.nbRuns()
-            return samplesize
+            return min((genericsettings.simulated_restarts_max_sample_size, samplesize))
 
         def best_samplesize(evals):
             """adhoc heuristic for a sample size, not clear what is good"""
@@ -1609,7 +1609,8 @@ class DataSet(object):
         ssum = _byinstance_samplesize()
         for count, evals_list in enumerate(evals_dict.values()):  # for each instance
             for t, evals in enumerate(evals_list):  # for each target
-                ssingle = int(np.round((ssum - len(res[t])) / (len(evals_dict) - count)))
+                ssingle = min((genericsettings.simulated_restarts_max_sample_size,
+                               int(np.round((ssum - len(res[t])) / (len(evals_dict) - count)))))
                 if samplesize_ is None and instances_are_singular_:
                     assert len(evals) == 1, evals
                     if evals[0] < 0:  # fixed in Oct 2026
@@ -3811,7 +3812,8 @@ class DataSetList(list):
                         if simulated_restarts is not True and simulated_restarts > 0:
                             n = simulated_restarts
                         else:
-                            n = (data_per_target or 0) + ds.nbRuns() + ds.bootstrap_sample_size()
+                            n = min((genericsettings.simulated_restarts_max_sample_size, 
+                                     (data_per_target or 0) + ds.nbRuns() + ds.bootstrap_sample_size()))
                         evals = ds.evals_with_simulated_restarts(target_values((ds.funcId, ds.dim)), bootstrap=bootstrap, samplesize=n)
                     if data_per_target is not None:
                         index = np.array(0.5 + np.linspace(0, n - 1, data_per_target, endpoint=True), dtype=int)

@@ -388,7 +388,8 @@ def simulated_evals(
 
     if nfails > len(evals):
         raise ValueError("argument values nfails={0}>{1}=len(evals) are not consistent".format(nfails, len(evals)))
-    samplesize = int(samplesize)
+    samplesize = min((genericsettings.simulated_restarts_max_sample_size,
+                      int(samplesize)))
     evals = np.asarray(evals)
     if nfails == -1:
         nfails = sum(evals < 0)

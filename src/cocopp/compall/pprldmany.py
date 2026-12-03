@@ -759,6 +759,8 @@ def main(
         if samplesize > 1e4:
             warntxt = "Sample size equals {} which may take very long. This is likely to be unintended, hence a bug.".format(samplesize)
             warnings.warn(warntxt)
+        # fix waiting for two hours when 100x15 runs are present
+        samplesize = min((genericsettings.simulated_restarts_max_sample_size, samplesize))
         if not isinstance(samplesize, int):
             warntxt = (
                 "samplesize={0} was of type {1}. This must be considered a bug."

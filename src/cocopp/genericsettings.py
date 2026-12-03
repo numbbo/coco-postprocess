@@ -125,6 +125,8 @@ simulated_runlength_bootstrap_sample_size = 30 + int(970 / (1 + 10 * max((0, in_
    Used for tables and plots. `int(1e4)` would be preferable
    for a final camera-ready paper version.
    """
+simulated_restarts_max_sample_size = 100
+'''100*15 runs lead to >100 minutes of processing time without setting max_sample_size'''
 
 _current_args = None
 """arguments found in rungeneric.main, namely a list of folders
